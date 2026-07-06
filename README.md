@@ -1,38 +1,47 @@
-# 🛣️ Pothole Detection using YOLOv8
+# 🛣️ Pothole Detection Using YOLOv8
 
-## 📌 Overview
+A real-time pothole detection system built using **YOLOv8** and a custom dataset. The model detects potholes from road images and highlights them with bounding boxes and confidence scores, making it useful for intelligent road monitoring and maintenance systems.
 
-This project implements a real-time pothole detection system using the YOLOv8 object detection model. The model is trained on a custom dataset to accurately detect potholes in road images, making it useful for smart transportation, road maintenance, and autonomous driving applications.
+---
+
+## 📌 Project Overview
+
+Road potholes are one of the leading causes of vehicle damage and road accidents. Manual road inspection is time-consuming and expensive.
+
+This project uses **YOLOv8**, a state-of-the-art object detection model, to automatically detect potholes from road images with high accuracy.
 
 ---
 
 ## 🚀 Features
 
-- Real-time pothole detection using YOLOv8
-- Custom-trained deep learning model
-- GPU-accelerated training using NVIDIA RTX 3050 Laptop GPU
-- High precision object detection
-- Easy-to-use Python scripts for training and validation
-- Custom dataset support
+- ✅ Custom-trained YOLOv8 model
+- ✅ Detects potholes from road images
+- ✅ Draws bounding boxes around detected potholes
+- ✅ Displays confidence scores
+- ✅ Saves detection results automatically
+- ✅ GPU-supported training (NVIDIA RTX 3050 Laptop GPU)
+- ✅ Easy to test with any road image
 
 ---
 
 ## 🛠️ Tech Stack
 
-- Python 3.13
-- YOLOv8 (Ultralytics)
-- PyTorch
-- CUDA
-- OpenCV
-- NumPy
-- Roboflow
+| Technology | Purpose |
+|------------|---------|
+| Python | Programming Language |
+| YOLOv8 (Ultralytics) | Object Detection |
+| OpenCV | Image Processing |
+| PyTorch | Deep Learning Framework |
+| NumPy | Numerical Computation |
+| VS Code | Development Environment |
+| Git & GitHub | Version Control |
 
 ---
 
 ## 📂 Project Structure
 
 ```
-Pothole-Detection-YOLOv8
+Pothole-Detection-YOLOv8/
 │
 ├── datasets/
 │   ├── train/
@@ -40,107 +49,64 @@ Pothole-Detection-YOLOv8
 │   ├── test/
 │   └── data.yaml
 │
+├── demo/
+│   ├── input.jpg
+│   └── output.jpg
+│
 ├── runs/
 │   └── detect/
-│       └── runs/
-│           └── train/
-│               └── pothole_yolov8s/
-│                   ├── weights/
-│                   │   └── best.pt
-│                   ├── results.png
-│                   ├── results.csv
-│                   ├── confusion_matrix.png
-│                   └── ...
 │
 ├── train.py
+├── detect.py
 ├── check.py
 ├── requirements.txt
 ├── README.md
-└── .gitignore
+└── yolov8s.pt
 ```
 
 ---
 
-## 📊 Dataset
+## 📊 Model Performance
 
-The model was trained using a custom pothole detection dataset exported from **Roboflow** in YOLOv8 format.
+The model was trained on a custom pothole dataset.
 
-Dataset structure:
-
-```
-train/
-valid/
-test/
-```
-
-Number of Classes:
-
-```
-1
-```
-
-Class Name:
-
-```
-pothole
-```
-
----
-
-## ⚙️ Training Configuration
-
-| Parameter | Value |
-|-----------|------:|
-| Model | YOLOv8s |
-| Epochs | 94 |
-| Image Size | 640 × 640 |
-| Batch Size | 8 |
-| Optimizer | AdamW |
-| Learning Rate | 0.001 |
-| Device | NVIDIA RTX 3050 Laptop GPU |
-
----
-
-# 📈 Model Performance
-
-| Metric | Score |
-|---------|------:|
+| Metric | Value |
+|---------|--------|
 | Precision | **98.9%** |
 | Recall | **76.5%** |
 | mAP@50 | **82.7%** |
 | mAP@50-95 | **55.9%** |
+| Images Used | 85 |
+| Total Instances | 183 |
+| Epochs Completed | 94 |
 
 ---
 
-## 📷 Training Results
+## 📸 Detection Demo
 
-The repository contains:
+### Input Image
 
-- Confusion Matrix
-- Precision Curve
-- Recall Curve
-- PR Curve
-- F1 Curve
-- Training Loss Graph
-- Best Trained Model (`best.pt`)
+![Input Image](demo/input.jpg)
 
 ---
 
-## ▶️ Installation
+### Output Image
 
-Clone the repository
+![Output Image](demo/output.jpg)
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/ramkirubhakaranprakash/Pothole-Detection-YOLOv8.git
-```
 
-Move into the project folder
-
-```bash
 cd Pothole-Detection-YOLOv8
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -148,30 +114,96 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Train the Model
+## ▶️ Training
+
+To train the model:
 
 ```bash
 python train.py
 ```
 
----
+The trained weights will be saved in:
 
-## ▶️ Check Installation
-
-```bash
-python check.py
+```
+runs/detect/runs/train/pothole_yolov8s/weights/
 ```
 
 ---
 
-## 📌 Future Improvements
+## 🔍 Detection
+
+Place a test image in the project root (for example: `test.jpg`) and run:
+
+```bash
+python detect.py
+```
+
+The detected image will be saved in:
+
+```
+runs/detect/runs/detect/predict/
+```
+
+---
+
+## 📈 Workflow
+
+```
+Road Image
+      │
+      ▼
+Preprocessing
+      │
+      ▼
+YOLOv8 Model
+      │
+      ▼
+Pothole Detection
+      │
+      ▼
+Bounding Box + Confidence Score
+      │
+      ▼
+Output Image
+```
+
+---
+
+## 🌍 Real-World Applications
+
+- Smart Road Monitoring Systems
+- Municipal Road Inspection
+- Highway Maintenance
+- Autonomous Vehicles
+- Driver Assistance Systems (ADAS)
+- Infrastructure Monitoring
+- Insurance Damage Assessment
+- Road Safety Analytics
+
+---
+
+## 🔮 Future Improvements
 
 - Real-time webcam detection
-- Video inference
-- Mobile deployment
-- TensorRT optimization
-- Edge device deployment
-- Road condition monitoring dashboard
+- Video pothole detection
+- GPS-based pothole mapping
+- Mobile application integration
+- Cloud deployment
+- Severity classification of potholes
+- Distance estimation
+- Dashboard for road maintenance authorities
+
+---
+
+## 📷 Sample Output
+
+The trained model successfully detects potholes with bounding boxes and confidence scores.
+
+Example Output:
+
+- ✔️ Detected Objects: **1 Pothole**
+- ✔️ Confidence Score Displayed
+- ✔️ Output Image Saved Automatically
 
 ---
 
@@ -182,8 +214,9 @@ python check.py
 GitHub:
 https://github.com/ramkirubhakaranprakash
 
+LinkedIn:
+(Add your LinkedIn profile here)
+
 ---
 
-## ⭐ If you found this project useful
-
-Please consider giving it a ⭐ on GitHub.
+## ⭐ If you found this project useful, please consider giving it a Star!
