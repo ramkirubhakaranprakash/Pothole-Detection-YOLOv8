@@ -1,0 +1,67 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+env/
+.venv/
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# OS Files
+# =========================
+Thumbs.db
+.DS_Store
+
+# =========================
+# Cache
+# =========================
+*.cache
+*.log
+
+# =========================
+# Ignore all training runs
+# =========================
+runs/*
+
+# Keep required folders
+!runs/detect/
+!runs/detect/runs/
+!runs/detect/runs/train/
+!runs/detect/runs/train/pothole_yolov8s/
+!runs/detect/runs/train/pothole_yolov8s/weights/
+
+# Keep trained model
+!runs/detect/runs/train/pothole_yolov8s/weights/best.pt
+
+# Keep evaluation results
+!runs/detect/runs/train/pothole_yolov8s/results.png
+!runs/detect/runs/train/pothole_yolov8s/results.csv
+!runs/detect/runs/train/pothole_yolov8s/confusion_matrix.png
+!runs/detect/runs/train/pothole_yolov8s/confusion_matrix_normalized.png
+!runs/detect/runs/train/pothole_yolov8s/BoxP_curve.png
+!runs/detect/runs/train/pothole_yolov8s/BoxR_curve.png
+!runs/detect/runs/train/pothole_yolov8s/BoxPR_curve.png
+!runs/detect/runs/train/pothole_yolov8s/BoxF1_curve.png
+!runs/detect/runs/train/pothole_yolov8s/labels.jpg
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.bak
